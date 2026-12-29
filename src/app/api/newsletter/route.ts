@@ -1,43 +1,35 @@
 import { NextRequest, NextResponse } from "next/server";
 import { checkRateLimit, getClientIp, isValidEmail, sanitizeText } from "@/lib/security";
-import { readJsonFile, writeJsonFile } from "@/lib/storage";
+import {
+  getNewsletterFromEmail,
+  getNewsletterSubscriberCount,
+  invalidateNewsletterCountCache,
+  isNewsletterStoreConfigured,
+  sendResendEmail,
+  subscribeResendContact,
+  unsubscribeResendContact,
+} from "@/lib/resend";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
-import type { NewsletterSubscriber } from "@/types/portfolio";
 
 export const dynamic = "force-dynamic";
 
-const NEWSLETTER_FILE = "newsletter.json";
+const UNCONFIGURED_ERROR =
+  "Newsletter signup is temporarily unavailable. Please try again later or email hey@raynabdar.me.";
 
 async function sendWelcomeEmail(to: string): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.NEWSLETTER_FROM_EMAIL?.trim() || `${PROFILE.name} <${PROFILE.email}>`;
-  if (!apiKey) return false;
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to,
-        subject: `Welcome to ${PROFILE.handle}'s dispatches`,
-        text: `Thanks for subscribing to ${PROFILE.name}'s newsletter.\n\nExpect quiet notes when new builds or essays go live at ${SITE_URL}.\n`,
-      }),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  return sendResendEmail({
+    from: getNewsletterFromEmail(),
+    to,
+    subject: `Welcome to ${PROFILE.handle}'s dispatches`,
+    text: `Thanks for subscribing to ${PROFILE.name}'s newsletter.\n\nExpect quiet notes when new builds or essays go live at ${SITE_URL}.\n`,
+  });
 }
 
 export async function GET() {
-  const subscribers = await readJsonFile<NewsletterSubscriber[]>(NEWSLETTER_FILE, []);
+  const count = await getNewsletterSubscriberCount();
   return NextResponse.json(
-    { count: Array.isArray(subscribers) ? subscribers.length : 0 },
-    { headers: { "Cache-Control": "no-store" } }
+    { count },
+    { headers: { "Cache-Control": "public, max-age=30, stale-while-revalidate=60" } }
   );
 }
 
@@ -64,31 +56,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
-  const subscribers = await readJsonFile<NewsletterSubscriber[]>(NEWSLETTER_FILE, []);
-  const exists = subscribers.some((sub) => sub.email === email);
-  if (exists) {
+  if (!isNewsletterStoreConfigured()) {
+    return NextResponse.json({ error: UNCONFIGURED_ERROR }, { status: 503 });
+  }
+
+  const result = await subscribeResendContact(email);
+  if (result === "error") {
+    return NextResponse.json(
+      { error: "Unable to save subscription right now. Please try again later." },
+      { status: 502 }
+    );
+  }
+
+  if (result === "already") {
+    const count = await getNewsletterSubscriberCount();
     return NextResponse.json({
       subscribed: true,
       alreadySubscribed: true,
-      count: subscribers.length,
+      count,
     });
   }
 
-  const next: NewsletterSubscriber[] = [
-    ...subscribers,
-    { email, subscribedAt: new Date().toISOString() },
-  ];
-
-  try {
-    await writeJsonFile(NEWSLETTER_FILE, next);
-  } catch {
-    return NextResponse.json({ error: "Unable to save subscription right now." }, { status: 500 });
-  }
-
+  invalidateNewsletterCountCache();
   const emailSent = await sendWelcomeEmail(email);
+  const count = await getNewsletterSubscriberCount();
 
   return NextResponse.json(
-    { subscribed: true, emailSent, count: next.length },
+    { subscribed: true, emailSent, count },
     { status: 201 }
   );
 }
@@ -111,9 +105,19 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
-  const subscribers = await readJsonFile<NewsletterSubscriber[]>(NEWSLETTER_FILE, []);
-  const filtered = subscribers.filter((sub) => sub.email !== email);
-  await writeJsonFile(NEWSLETTER_FILE, filtered);
+  if (!isNewsletterStoreConfigured()) {
+    return NextResponse.json({ error: UNCONFIGURED_ERROR }, { status: 503 });
+  }
 
-  return NextResponse.json({ unsubscribed: true, count: filtered.length });
+  const ok = await unsubscribeResendContact(email);
+  if (!ok) {
+    return NextResponse.json(
+      { error: "Unable to update subscription right now. Please try again later." },
+      { status: 502 }
+    );
+  }
+
+  invalidateNewsletterCountCache();
+  const count = await getNewsletterSubscriberCount();
+  return NextResponse.json({ unsubscribed: true, count });
 }
