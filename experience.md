@@ -5,35 +5,32 @@ Every push to GitHub updates the homepage `experience/` folder and `/experience`
 
 ---
 
-## Independent
-- role: Product Engineer
-- started: Jan 2024
-- duration: 2+ yrs (ongoing)
-- location: Remote · Worldwide
-- period: 2024 - now
-- logo: /images/companies/independent.svg
-- stack: Next.js, TypeScript, LLMs, Postgres
-- summary: Designing and shipping AI-native SaaS products from architecture through launch.
+## Miux Studio
+- role: Founder & CEO
+- period: Present
+- summary: Design & development studio/agency building AI products, automation (AaaS) and brands that help businesses scale. miux.studio
 
-## Startup Studio
-- role: Full-stack Engineer
-- started: Mar 2022
-- duration: 1 yr 10 mos
-- location: Remote · Global
-- period: 2022 - 2024
-- logo: /images/companies/startup-studio.svg
-- stack: React, Node.js, Python, Cloudflare
-- summary: Built rapid product prototypes, reusable platform tooling, and customer-facing data products.
+## Qorlif
+- role: Founder & CEO
+- period: Present
+- summary: qorlif.tech · @Qorlif. Main app builder.
 
-## Freelance
-- role: Software Developer
-- started: Jun 2020
-- duration: 1 yr 9 mos
-- location: Remote
-- period: 2020 - 2022
-- logo: /images/companies/freelance.svg
-- stack: JavaScript, Web APIs, Automation
-- summary: Delivered marketing systems, dashboards, integrations, and custom web applications.
+## Wefix.codes
+- role: Founder · Software Engineer · Product Designer
+- period: Launching Jan 2027
+- summary: Open-source AI coding agent that builds and fixes code. wefix.codes · @wefixcodes
+
+## CLOI
+- role: CEO · Software Engineer
+- period: Present
+
+## HeyTrua
+- role: Founder · CEO · Software Engineer
+- period: Present
+
+## Webfrel
+- role: Founder & Creative Director
+- period: Present
 
 ---
 

@@ -35,10 +35,12 @@ export interface ContributionResult {
 export interface Startup {
   name: string;
   role: string;
-  status: "active" | "building" | "acquired";
-  period: string;
-  summary: string;
-  metric: string;
+  status?: "active" | "building" | "acquired";
+  period?: string;
+  summary?: string;
+  metric?: string;
+  url?: string;
+  kind?: "studio" | "company";
 }
 
 export interface Experience {

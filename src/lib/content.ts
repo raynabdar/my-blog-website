@@ -217,12 +217,12 @@ export async function getExperiences(): Promise<Experience[]> {
     const blocks = parseListBlocks(raw);
     return blocks.map(({ heading, fields }) => ({
       company: heading,
-      role: fields.role || "Engineer",
-      started: fields.started || fields.period || "",
+      role: fields.role || "",
+      started: fields.started || "",
       duration: fields.duration || "",
       period: fields.period || fields.started || "",
-      location: fields.location || "Remote",
-      logo: safeLogoPath(fields.logo),
+      location: fields.location || "",
+      logo: fields.logo ? safeLogoPath(fields.logo) : "",
       summary: fields.summary || "",
       stack: (fields.stack || "")
         .split(",")

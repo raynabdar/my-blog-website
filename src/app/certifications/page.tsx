@@ -13,6 +13,11 @@ export default function CertificationsPage() {
   return (
     <>
       <PageHeader title="Always learning, visibly." description="Selected formal training and professional credentials supporting a practical engineering toolkit." />
+      {CERTIFICATIONS.length === 0 ? (
+        <div className="surface-card rounded-[14px] border border-[#262626] p-8 text-center font-mono text-[12px] text-[#737373]">
+          Certifications coming soon.
+        </div>
+      ) : (
       <div className="grid gap-3 sm:grid-cols-2">
         {CERTIFICATIONS.map((cert, idx) => (
           <MotionReveal key={cert.title} delay={idx * 0.07}>
@@ -25,6 +30,7 @@ export default function CertificationsPage() {
           </MotionReveal>
         ))}
       </div>
+      )}
     </>
   );
 }
