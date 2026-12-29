@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { BlogsBrowser } from "@/components/sections/BlogsBrowser";
 import { getAllBlogs } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blogs",
-  description:
-    "Engineering essays, code snippets, and architecture diagrams on science, tech, nanotech, and hardware.",
-  alternates: { canonical: "/blogs" },
-};
+  description: "Notes and essays by Rayn Abdar.",
+  path: "/blogs",
+});
 
 export default async function BlogsPage() {
   const posts = await getAllBlogs();
@@ -19,7 +19,7 @@ export default async function BlogsPage() {
     <>
       <PageHeader
         title="Blogs."
-        description="Engineering essays, code snippets, and diagrams across science, tech, nanotech, and hardware. Recommendations only."
+        description="Notes and essays. Recommendations only."
       />
       <BlogsBrowser initialPosts={posts} />
     </>

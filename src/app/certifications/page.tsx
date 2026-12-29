@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { CERTIFICATIONS } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Certifications",
-  description: "Selected professional credentials and formal engineering certifications earned by Rayn Abdar.",
-  alternates: { canonical: "/certifications" },
-};
+  description: "Certifications listed by Rayn Abdar.",
+  path: "/certifications",
+});
 
 export default function CertificationsPage() {
   return (

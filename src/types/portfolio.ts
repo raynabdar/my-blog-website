@@ -41,6 +41,7 @@ export interface Startup {
   metric?: string;
   url?: string;
   kind?: "studio" | "company";
+  logo?: string;
 }
 
 export interface Experience {

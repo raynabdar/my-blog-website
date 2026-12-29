@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BackgroundVeil } from "@/components/ui/BackgroundVeil";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
+import { DEFAULT_OG_IMAGE, personJsonLd } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
@@ -17,25 +18,25 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} (@${PROFILE.handle}) — AI Product & Software Engineer`,
+    default: `${PROFILE.name} (@${PROFILE.handle}) — ${PROFILE.role}`,
     template: `%s · ${PROFILE.handle}`,
   },
-  description:
-    "Rayn Abdar (@raynabdar) is a software developer building AI-powered web apps, SaaS products, developer tools, and fast minimal interfaces.",
+  description: PROFILE.bio,
   applicationName: `${PROFILE.handle} portfolio`,
   authors: [{ name: PROFILE.name, url: SITE_URL }],
   creator: PROFILE.name,
   publisher: PROFILE.name,
   category: "technology",
   keywords: [
-    "Rayn Abdar",
-    "raynabdar",
-    "AI software developer",
-    "Next.js engineer",
-    "TypeScript",
-    "SaaS builder",
-    "LLM pipelines",
-    "full-stack developer portfolio",
+    PROFILE.name,
+    PROFILE.handle,
+    "Miux Studio",
+    "Qorlif",
+    "Wefix.codes",
+    "CLOI",
+    "HeyTrua",
+    "Webfrel",
+    "Keybird",
   ],
   alternates: { canonical: "/" },
   robots: {
@@ -49,21 +50,28 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
     siteName: PROFILE.name,
-    title: `${PROFILE.name} — AI Product & Software Engineer`,
-    description:
-      "Software developer building AI-powered web apps, SaaS products, developer tools, and clean monochrome interfaces.",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.bio,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} (@${PROFILE.handle})`,
-    description:
-      "Building AI-powered web apps, SaaS products, and developer tools with TypeScript and Next.js.",
+    description: PROFILE.bio,
     creator: `@${PROFILE.handle}`,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   formatDetection: {
     email: false,
@@ -72,48 +80,21 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: PROFILE.name,
-      alternateName: PROFILE.handle,
-      jobTitle: PROFILE.role,
-      url: SITE_URL,
-      email: `mailto:${PROFILE.email}`,
-      sameAs: [PROFILE.socials.github, PROFILE.socials.x, PROFILE.socials.linkedin],
-      knowsAbout: [
-        "TypeScript",
-        "Next.js",
-        "React",
-        "Artificial Intelligence",
-        "LLM Workflows",
-        "SaaS Architecture",
-        "Web Security",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      name: `${PROFILE.name} — Portfolio`,
-      url: SITE_URL,
-      description:
-        "Portfolio, projects, startups, experience, realtime engineering blogs, journals, records, and newsletter of Rayn Abdar.",
-      inLanguage: "en-US",
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <head>
+        <link rel="me" href={PROFILE.socials.x} />
+        <link rel="me" href={PROFILE.socials.github} />
+        <link rel="me" href={PROFILE.socials.linkedin} />
+      </head>
       <body className="relative flex min-h-screen flex-col bg-[#0b0b0c] font-sans text-[15px] leading-relaxed text-[#ededed]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(personJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
         <BackgroundVeil />

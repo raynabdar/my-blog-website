@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { STARTUPS } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Startups",
   description: "Companies, studios, and products founded or led by Rayn Abdar.",
-  alternates: { canonical: "/startups" },
-};
+  path: "/startups",
+});
 
 export default function StartupsPage() {
   return (
@@ -20,7 +21,17 @@ export default function StartupsPage() {
         {STARTUPS.map((startup, idx) => (
           <MotionReveal key={startup.name} delay={idx * 0.08}>
             <article className="grid gap-4 border-b border-[#262626] py-5 sm:grid-cols-[1fr_180px]">
-              <div>
+              <div className="flex items-start gap-3.5">
+                {startup.logo ? (
+                  <img
+                    src={startup.logo}
+                    alt={`${startup.name} logo`}
+                    width={44}
+                    height={44}
+                    className="mt-0.5 h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                  />
+                ) : null}
+                <div>
                 <div className="mb-2 flex flex-wrap items-center gap-3">
                   <h2 className="text-[20px] font-semibold text-[#ededed]">{startup.name}</h2>
                   {startup.kind === "studio" && (
@@ -51,6 +62,7 @@ export default function StartupsPage() {
                     {startup.url.replace(/^https?:\/\//, "")} ↗
                   </a>
                 )}
+                </div>
               </div>
               {startup.metric && (
                 <div className="flex items-end sm:justify-end">

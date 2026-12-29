@@ -116,6 +116,23 @@ export function hwfFitSize(measured: number, width: number) {
   return measured > 0 ? (width / measured) * 100 : 0;
 }
 
+export function hwfResolveFontFamily(family: string) {
+  const resolved = (family || "")
+    .replace(/var\((--[^)]+)\)/g, (_, name: string) => {
+      if (typeof document === "undefined") return "";
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    })
+    .replace(/\s+,/g, ",")
+    .replace(/,+/g, ",")
+    .replace(/^,|,$/g, "")
+    .trim();
+  return resolved || "sans-serif";
+}
+
+export function hwfCanvasFont(weight: number, size: number, family: string) {
+  return `${weight} ${size}px ${hwfResolveFontFamily(family)}`;
+}
+
 const HWF_CSS = `
 .hwf-root {
   position: relative; width: 100%; overflow: hidden; isolation: isolate;
@@ -123,10 +140,10 @@ const HWF_CSS = `
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
-.hwf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
+.hwf-root canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; max-width: none; pointer-events: none; }
 .hwf-inner {
   position: relative; z-index: 1; max-width: 760px; margin: 0 auto;
-  padding: clamp(20px, 3vw, 28px) 16px 0;
+  padding: clamp(20px, 3vw, 28px) 16px clamp(128px, 34vw, 210px);
 }
 .hwf-top {
   display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
@@ -166,7 +183,7 @@ const HWF_CSS = `
 export default function HalftoneWordmarkFooter({
   wordmark = "RAYN",
   label = "–;–( + raynabdar )",
-  meta = "AI apps, SaaS & clean craft",
+  meta = "Founder · AI products & studios",
   columns = [],
   backToTop = true,
   preset = "night",
@@ -215,6 +232,8 @@ export default function HalftoneWordmarkFooter({
     grain,
     fontFamily,
     fontWeight,
+    radius,
+    interactive,
     colors.background,
     colors.ink,
     colors.warm,
@@ -264,12 +283,12 @@ export default function HalftoneWordmarkFooter({
       if (!m) return;
 
       const word = o.wordmark || " ";
-      m.font = `${o.fontWeight} 100px ${o.fontFamily}`;
+      m.font = hwfCanvasFont(o.fontWeight, 100, o.fontFamily);
       const fitWidth = hwfFitSize(m.measureText(word).width, w * 0.9);
       const fitHeight = (availableWordHeight / 0.72) * 0.92;
       const finalSize = Math.max(48, Math.min(fitWidth, fitHeight));
 
-      m.font = `${o.fontWeight} ${finalSize}px ${o.fontFamily}`;
+      m.font = hwfCanvasFont(o.fontWeight, finalSize, o.fontFamily);
       const box = m.measureText(word);
       const cap = box.actualBoundingBoxAscent || finalSize * 0.72;
       const c = Math.max(0, Math.min(0.6, o.crop));
@@ -476,7 +495,8 @@ export default function HalftoneWordmarkFooter({
       className={`hwf-root ${className}`.trim()}
       style={
         {
-          height,
+          minHeight: height,
+          height: "auto",
           "--hwf-bg": colors.background,
           "--hwf-ink": colors.ink,
           "--hwf-mono": monoFamily,
@@ -499,7 +519,7 @@ export default function HalftoneWordmarkFooter({
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.external ? (
-                      <a href={l.href || "#"} target="_blank" rel="noopener noreferrer">
+                      <a href={l.href || "#"} target="_blank" rel="me noopener noreferrer">
                         {l.label}
                       </a>
                     ) : (
