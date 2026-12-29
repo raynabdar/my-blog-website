@@ -32,7 +32,9 @@ function buildMailto(params: {
     "",
     params.notes,
   ].join("\n");
-  return `mailto:${params.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const safe = (value: string) =>
+    value.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "");
+  return `mailto:${safe(params.to)}?subject=${encodeURIComponent(safe(subject))}&body=${encodeURIComponent(safe(body))}`;
 }
 
 export async function POST(req: NextRequest) {
@@ -128,6 +130,7 @@ export async function POST(req: NextRequest) {
       booked: false,
       fallback: "mailto",
       mailto,
+      to,
     });
   }
 
@@ -167,6 +170,7 @@ export async function POST(req: NextRequest) {
         error: "Unable to send your brief right now. You can email it directly instead.",
         fallback: "mailto",
         mailto,
+        to,
       },
       { status: 502 }
     );

@@ -76,125 +76,156 @@ export async function sendResendEmail(payload: {
 }
 
 export async function getResendContact(email: string): Promise<ResendContact | null> {
-  const encoded = encodeURIComponent(email);
-  const current = await resendFetch(`/contacts/${encoded}`);
-  if (current.ok) {
-    const data = await readJson<ResendContact>(current);
-    if (data?.email || data?.id) return data;
-  }
-
-  const audienceId = getResendAudienceId();
-  if (!audienceId) return null;
-
-  const legacy = await resendFetch(`/audiences/${encodeURIComponent(audienceId)}/contacts/${encoded}`);
-  if (!legacy.ok) return null;
-  return readJson<ResendContact>(legacy);
-}
-
-async function addContactToAudience(contactIdOrEmail: string): Promise<void> {
-  const audienceId = getResendAudienceId();
-  if (!audienceId) return;
-  const encodedContact = encodeURIComponent(contactIdOrEmail);
-  const encodedAudience = encodeURIComponent(audienceId);
-  await resendFetch(`/contacts/${encodedContact}/segments/${encodedAudience}`, {
-    method: "POST",
-  }).catch(() => undefined);
-}
-
-export async function subscribeResendContact(email: string): Promise<"created" | "already" | "resubscribed" | "error"> {
-  const existing = await getResendContact(email);
-  if (existing && existing.unsubscribed !== true) {
-    await addContactToAudience(existing.id || email);
-    return "already";
-  }
-
-  if (existing && existing.unsubscribed === true) {
-    const encoded = encodeURIComponent(existing.id || email);
-    const updated = await resendFetch(`/contacts/${encoded}`, {
-      method: "PATCH",
-      body: JSON.stringify({ unsubscribed: false }),
-    });
-    if (updated.ok) {
-      await addContactToAudience(existing.id || email);
-      return "resubscribed";
+  try {
+    const encoded = encodeURIComponent(email);
+    const current = await resendFetch(`/contacts/${encoded}`);
+    if (current.ok) {
+      const data = await readJson<ResendContact>(current);
+      if (data?.email || data?.id) return data;
     }
 
     const audienceId = getResendAudienceId();
-    if (audienceId) {
-      const legacy = await resendFetch(
-        `/audiences/${encodeURIComponent(audienceId)}/contacts/${encodeURIComponent(email)}`,
-        {
-          method: "PATCH",
-          body: JSON.stringify({ unsubscribed: false }),
-        }
-      );
-      if (legacy.ok) return "resubscribed";
-    }
-    return "error";
+    if (!audienceId) return null;
+
+    const legacy = await resendFetch(`/audiences/${encodeURIComponent(audienceId)}/contacts/${encoded}`);
+    if (!legacy.ok) return null;
+    return readJson<ResendContact>(legacy);
+  } catch {
+    return null;
   }
+}
 
+async function addContactToAudience(contactIdOrEmail: string): Promise<boolean> {
   const audienceId = getResendAudienceId();
-  const created = await resendFetch("/contacts", {
-    method: "POST",
-    body: JSON.stringify({
-      email,
-      unsubscribed: false,
-      segments: audienceId ? [{ id: audienceId }] : undefined,
-    }),
-  });
+  if (!audienceId) return false;
+  try {
+    const res = await resendFetch(
+      `/contacts/${encodeURIComponent(contactIdOrEmail)}/segments/${encodeURIComponent(audienceId)}`,
+      { method: "POST" }
+    );
+    return res.ok || res.status === 409;
+  } catch {
+    return false;
+  }
+}
 
-  if (created.ok) return "created";
-
-  if (created.status === 409 || created.status === 422) {
-    const again = await getResendContact(email);
-    if (again && again.unsubscribed !== true) return "already";
-    if (again?.unsubscribed === true) {
+async function confirmExistingSubscription(
+  email: string
+): Promise<"already" | "resubscribed" | "error"> {
+  const again = await getResendContact(email);
+  if (again && again.unsubscribed !== true) {
+    return (await addContactToAudience(again.id || email)) ? "already" : "error";
+  }
+  if (again?.unsubscribed === true) {
+    try {
       const retry = await resendFetch(`/contacts/${encodeURIComponent(again.id || email)}`, {
         method: "PATCH",
         body: JSON.stringify({ unsubscribed: false }),
       });
       if (retry.ok) {
-        await addContactToAudience(again.id || email);
-        return "resubscribed";
+        return (await addContactToAudience(again.id || email)) ? "resubscribed" : "error";
       }
+    } catch {
+      return "error";
     }
   }
-
-  if (audienceId) {
-    const legacy = await resendFetch(`/audiences/${encodeURIComponent(audienceId)}/contacts`, {
-      method: "POST",
-      body: JSON.stringify({ email, unsubscribed: false }),
-    });
-    if (legacy.ok) return "created";
-    if (legacy.status === 409 || legacy.status === 422) return "already";
-  }
-
   return "error";
 }
 
+export async function subscribeResendContact(email: string): Promise<"created" | "already" | "resubscribed" | "error"> {
+  try {
+    const existing = await getResendContact(email);
+    if (existing && existing.unsubscribed !== true) {
+      return (await addContactToAudience(existing.id || email)) ? "already" : "error";
+    }
+
+    if (existing && existing.unsubscribed === true) {
+      const encoded = encodeURIComponent(existing.id || email);
+      const updated = await resendFetch(`/contacts/${encoded}`, {
+        method: "PATCH",
+        body: JSON.stringify({ unsubscribed: false }),
+      });
+      if (updated.ok) {
+        return (await addContactToAudience(existing.id || email)) ? "resubscribed" : "error";
+      }
+
+      const audienceId = getResendAudienceId();
+      if (audienceId) {
+        const legacy = await resendFetch(
+          `/audiences/${encodeURIComponent(audienceId)}/contacts/${encodeURIComponent(email)}`,
+          {
+            method: "PATCH",
+            body: JSON.stringify({ unsubscribed: false }),
+          }
+        );
+        if (legacy.ok) return "resubscribed";
+      }
+      return "error";
+    }
+
+    const audienceId = getResendAudienceId();
+    const created = await resendFetch("/contacts", {
+      method: "POST",
+      body: JSON.stringify({
+        email,
+        unsubscribed: false,
+        segments: audienceId ? [{ id: audienceId }] : undefined,
+      }),
+    });
+
+    if (created.ok) return "created";
+
+    if (created.status === 409 || created.status === 422) {
+      const confirmed = await confirmExistingSubscription(email);
+      if (confirmed !== "error") return confirmed;
+    }
+
+    if (audienceId) {
+      const legacy = await resendFetch(`/audiences/${encodeURIComponent(audienceId)}/contacts`, {
+        method: "POST",
+        body: JSON.stringify({ email, unsubscribed: false }),
+      });
+      if (legacy.ok) return "created";
+      if (legacy.status === 409 || legacy.status === 422) {
+        return confirmExistingSubscription(email);
+      }
+    }
+
+    return "error";
+  } catch {
+    return "error";
+  }
+}
+
 export async function unsubscribeResendContact(email: string): Promise<boolean> {
-  const encoded = encodeURIComponent(email);
-  const updated = await resendFetch(`/contacts/${encoded}`, {
-    method: "PATCH",
-    body: JSON.stringify({ unsubscribed: true }),
-  });
-  if (updated.ok || updated.status === 404) return true;
-
-  const audienceId = getResendAudienceId();
-  if (!audienceId) return false;
-
-  const legacy = await resendFetch(
-    `/audiences/${encodeURIComponent(audienceId)}/contacts/${encoded}`,
-    {
+  try {
+    const encoded = encodeURIComponent(email);
+    const updated = await resendFetch(`/contacts/${encoded}`, {
       method: "PATCH",
       body: JSON.stringify({ unsubscribed: true }),
-    }
-  );
-  return legacy.ok || legacy.status === 404;
+    });
+    if (updated.ok || updated.status === 404) return true;
+
+    const audienceId = getResendAudienceId();
+    if (!audienceId) return false;
+
+    const legacy = await resendFetch(
+      `/audiences/${encodeURIComponent(audienceId)}/contacts/${encoded}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify({ unsubscribed: true }),
+      }
+    );
+    return legacy.ok || legacy.status === 404;
+  } catch {
+    return false;
+  }
 }
 
 const COUNT_TTL_MS = 60_000;
+const COUNT_PAGE_LIMIT = 50;
 let countCache: { count: number; expiresAt: number } | null = null;
+let countGeneration = 0;
 
 async function listAudienceContacts(): Promise<ResendContact[] | null> {
   const audienceId = getResendAudienceId();
@@ -204,7 +235,7 @@ async function listAudienceContacts(): Promise<ResendContact[] | null> {
   let after: string | undefined;
   const encodedAudience = encodeURIComponent(audienceId);
 
-  for (let page = 0; page < 20; page += 1) {
+  for (let page = 0; page < COUNT_PAGE_LIMIT; page += 1) {
     const params = new URLSearchParams({ limit: "100" });
     if (after) params.set("after", after);
 
@@ -219,25 +250,30 @@ async function listAudienceContacts(): Promise<ResendContact[] | null> {
     if (!res.ok) return null;
 
     const payload = await readJson<ResendListResponse>(res);
-    const batch = Array.isArray(payload?.data) ? payload.data : [];
+    if (!payload || !Array.isArray(payload.data)) return null;
+    const batch = payload.data;
     contacts.push(...batch);
-    if (!payload?.has_more || batch.length === 0) break;
+    if (!payload.has_more) return contacts;
+    if (batch.length === 0) return null;
     after = batch[batch.length - 1]?.id;
-    if (!after) break;
+    if (!after) return null;
   }
 
-  return contacts;
+  return null;
 }
 
 export async function getNewsletterSubscriberCount(): Promise<number | null> {
   if (!isNewsletterStoreConfigured()) return null;
   if (countCache && Date.now() < countCache.expiresAt) return countCache.count;
 
+  const generation = countGeneration;
   try {
     const contacts = await listAudienceContacts();
     if (!contacts) return null;
     const count = contacts.filter((contact) => contact.unsubscribed !== true).length;
-    countCache = { count, expiresAt: Date.now() + COUNT_TTL_MS };
+    if (generation === countGeneration) {
+      countCache = { count, expiresAt: Date.now() + COUNT_TTL_MS };
+    }
     return count;
   } catch {
     return null;
@@ -245,5 +281,6 @@ export async function getNewsletterSubscriberCount(): Promise<number | null> {
 }
 
 export function invalidateNewsletterCountCache(): void {
+  countGeneration += 1;
   countCache = null;
 }

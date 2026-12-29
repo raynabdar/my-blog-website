@@ -60,31 +60,38 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: UNCONFIGURED_ERROR }, { status: 503 });
   }
 
-  const result = await subscribeResendContact(email);
-  if (result === "error") {
+  try {
+    const result = await subscribeResendContact(email);
+    if (result === "error") {
+      return NextResponse.json(
+        { error: "Unable to save subscription right now. Please try again later." },
+        { status: 502 }
+      );
+    }
+
+    if (result === "already") {
+      const count = await getNewsletterSubscriberCount();
+      return NextResponse.json({
+        subscribed: true,
+        alreadySubscribed: true,
+        count,
+      });
+    }
+
+    invalidateNewsletterCountCache();
+    const emailSent = await sendWelcomeEmail(email);
+    const count = await getNewsletterSubscriberCount();
+
+    return NextResponse.json(
+      { subscribed: true, emailSent, count },
+      { status: 201 }
+    );
+  } catch {
     return NextResponse.json(
       { error: "Unable to save subscription right now. Please try again later." },
       { status: 502 }
     );
   }
-
-  if (result === "already") {
-    const count = await getNewsletterSubscriberCount();
-    return NextResponse.json({
-      subscribed: true,
-      alreadySubscribed: true,
-      count,
-    });
-  }
-
-  invalidateNewsletterCountCache();
-  const emailSent = await sendWelcomeEmail(email);
-  const count = await getNewsletterSubscriberCount();
-
-  return NextResponse.json(
-    { subscribed: true, emailSent, count },
-    { status: 201 }
-  );
 }
 
 export async function DELETE(req: NextRequest) {
@@ -109,15 +116,22 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: UNCONFIGURED_ERROR }, { status: 503 });
   }
 
-  const ok = await unsubscribeResendContact(email);
-  if (!ok) {
+  try {
+    const ok = await unsubscribeResendContact(email);
+    if (!ok) {
+      return NextResponse.json(
+        { error: "Unable to update subscription right now. Please try again later." },
+        { status: 502 }
+      );
+    }
+
+    invalidateNewsletterCountCache();
+    const count = await getNewsletterSubscriberCount();
+    return NextResponse.json({ unsubscribed: true, count });
+  } catch {
     return NextResponse.json(
       { error: "Unable to update subscription right now. Please try again later." },
       { status: 502 }
     );
   }
-
-  invalidateNewsletterCountCache();
-  const count = await getNewsletterSubscriberCount();
-  return NextResponse.json({ unsubscribed: true, count });
 }
