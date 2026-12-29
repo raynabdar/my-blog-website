@@ -84,10 +84,7 @@ export function MusicPlayer({ tracks, standalone = false }: MusicPlayerProps) {
       >
         {!track ? (
           <div className="py-4 text-center">
-            <p className="text-[14px] font-medium text-[#ededed]">No audio records uploaded yet.</p>
-            <p className="mt-1.5 font-mono text-[12px] text-[#737373]">
-              Push .mp3, .wav, .ogg, .m4a, or .flac files into public/audio/ on GitHub to make them live here.
-            </p>
+            <p className="text-[14px] font-medium text-[#ededed]">Records coming soon.</p>
           </div>
         ) : (
           <>

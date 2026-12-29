@@ -152,10 +152,7 @@ export function BlogsBrowser({ initialPosts }: BlogsBrowserProps) {
 
       {initialPosts.length === 0 ? (
         <div className="surface-card rounded-[14px] border border-[#262626] p-10 text-center">
-          <p className="text-[15px] font-medium text-[#ededed]">No blogs published yet.</p>
-          <p className="mt-2 font-mono text-[12px] text-[#737373]">
-            Add Markdown posts inside content/blogs/ and push to GitHub. See blogdirection.md for formatting and tag instructions.
-          </p>
+          <p className="text-[15px] font-medium text-[#ededed]">First posts coming soon.</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="surface-card rounded-[14px] border border-[#262626] p-8 text-center text-[13.5px] text-[#a1a1a1]">
@@ -213,7 +210,7 @@ export function BlogsBrowser({ initialPosts }: BlogsBrowserProps) {
                   Select blog tag
                 </h3>
                 <p className="mt-0.5 text-[12.5px] text-[#8a8a8a]">
-                  Tags are automatically discovered from content/blogs/*.md.
+                  Filter posts by topic.
                 </p>
               </div>
               <button
@@ -259,7 +256,7 @@ export function BlogsBrowser({ initialPosts }: BlogsBrowserProps) {
               ))}
               {allTagCounts.length === 0 && (
                 <p className="w-full pt-2 font-mono text-[11.5px] text-[#737373]">
-                  No tags created yet. Add &quot;tags: Science, Tech&quot; in a blog frontmatter block.
+                  No tags yet.
                 </p>
               )}
             </div>

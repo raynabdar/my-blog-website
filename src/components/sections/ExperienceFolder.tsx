@@ -81,7 +81,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
         <div className="collapse-inner">
           {experiences.length === 0 ? (
             <p className="px-4 py-5 font-mono text-[12px] text-[#737373]">
-              No companies listed yet. Add entries inside experience.md.
+              Experience coming soon.
             </p>
           ) : (
             <ul className="divide-y divide-[#262626]/80">
@@ -95,13 +95,22 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                       aria-expanded={isOpen}
                       className="flex w-full cursor-pointer items-center gap-3.5 px-3.5 py-3 text-left transition-colors hover:bg-[#1a1a1d]/75"
                     >
-                      <img
-                        src={item.logo}
-                        alt={`${item.company} logo`}
-                        width={40}
-                        height={40}
-                        className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
-                      />
+                      {item.logo ? (
+                        <img
+                          src={item.logo}
+                          alt={`${item.company} logo`}
+                          width={40}
+                          height={40}
+                          className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                        />
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-[#141414] font-mono text-[12px] text-[#a1a1a1]"
+                        >
+                          {item.company.slice(0, 1)}
+                        </span>
+                      )}
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
@@ -124,7 +133,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                           <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[#8a8a8a]">
                             {item.started && <span>Started {item.started}</span>}
                             {item.duration && <span>· {item.duration}</span>}
-                            <span>· {item.location}</span>
+                            {item.location && <span>· {item.location}</span>}
                           </div>
                           <p className="text-[13px] leading-relaxed text-[#a1a1a1]">
                             {item.summary}

@@ -49,7 +49,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
       <div className="surface-card overflow-hidden rounded-[14px] border border-[#262626]">
         {projects.length === 0 ? (
           <p className="px-4 py-6 font-mono text-[12px] text-[#737373]">
-            No projects listed yet. Add entries inside projects.md.
+            Projects coming soon.
           </p>
         ) : (
           <div className="flex flex-col divide-y divide-[#262626]/80">

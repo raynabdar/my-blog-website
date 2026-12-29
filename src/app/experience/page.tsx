@@ -22,7 +22,7 @@ export default async function ExperiencePage() {
       />
       {experiences.length === 0 ? (
         <div className="surface-card rounded-[14px] border border-[#262626] p-8 text-center font-mono text-[12px] text-[#737373]">
-          No companies listed yet. Add entries inside experience.md.
+          Experience coming soon.
         </div>
       ) : (
         <div className="relative border-l border-[#262626] pl-5">
@@ -31,13 +31,22 @@ export default async function ExperiencePage() {
               <article className="surface-card relative mb-8 rounded-[14px] border border-[#262626] p-5">
                 <span className="absolute -left-[27px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[#0a0a0a] bg-[#ededed] ring-1 ring-[#ededed]" />
                 <div className="flex items-start gap-3.5">
-                  <img
-                    src={item.logo}
-                    alt={`${item.company} logo`}
-                    width={44}
-                    height={44}
-                    className="h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
-                  />
+                  {item.logo ? (
+                    <img
+                      src={item.logo}
+                      alt={`${item.company} logo`}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-[#141414] font-mono text-[13px] text-[#a1a1a1]"
+                    >
+                      {item.company.slice(0, 1)}
+                    </span>
+                  )}
                   <div className="min-w-0">
                     <p className="font-mono text-[11.5px] text-[#737373]">
                       {item.period}
