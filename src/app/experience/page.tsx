@@ -22,7 +22,7 @@ export default async function ExperiencePage() {
       />
       {experiences.length === 0 ? (
         <div className="surface-card rounded-[14px] border border-[#262626] p-8 text-center font-mono text-[12px] text-[#737373]">
-          No companies listed yet. Add entries inside experience.md.
+          Experience coming soon.
         </div>
       ) : (
         <div className="relative border-l border-[#262626] pl-5">

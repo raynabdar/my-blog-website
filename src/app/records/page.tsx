@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Records",
-  description: "Audio records and music tracks published directly from public/audio/.",
+  description: "Audio records and music tracks by Rayn Abdar.",
   alternates: { canonical: "/records" },
 };
 
@@ -18,7 +18,7 @@ export default async function RecordsPage() {
     <>
       <PageHeader
         title="Records."
-        description="Audio tracks loaded straight from public/audio/. Push new files to GitHub to publish them live."
+        description="Selected audio tracks and recordings."
       />
       <MusicPlayer tracks={tracks} standalone />
     </>

@@ -39,18 +39,6 @@ Every push to GitHub updates the homepage `experience/` folder and `/experience`
 
 ## How to Add a New Company
 
-Copy the template below above the `---` separator:
-
-```markdown
-## Company Name
-- role: Your Designation
-- started: Month YYYY
-- duration: X yrs Y mos
-- location: City / Remote
-- period: YYYY - YYYY
-- logo: /images/companies/company-logo.svg
-- stack: Tech 1, Tech 2, Tech 3
-- summary: One crisp sentence about your impact.
-```
+Copy an existing company block above the `---` separator, then replace the heading and fields with the new role, dates, location, logo path, stack, and summary.
 
 Put square logo files in `public/images/companies/` (recommended `96×96` SVG or PNG).

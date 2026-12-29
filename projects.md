@@ -64,18 +64,6 @@ The homepage `projects` section, popup modal, and `/projects` page read directly
 
 ## How to Upload a New Project
 
-Copy this block above the `---` separator and push to GitHub:
-
-```markdown
-## my-new-project
-- id: my-new-project
-- badge: SaaS
-- pattern: nodes
-- tags: Tag1, Tag2, Tag3
-- short: concise one-line description.
-- long: fuller description shown inside the project popup modal.
-- live: https://my-project.com
-- repo: https://github.com/username/my-new-project
-```
+Copy an existing project block above the `---` separator and push to GitHub. Give it a unique heading and `id`, then fill in `badge`, `pattern`, `tags`, `short`, and `long`.
 
 Leave out `live:` or `repo:` whenever a project does not have one — the popup automatically hides missing buttons.

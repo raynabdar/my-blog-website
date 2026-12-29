@@ -48,9 +48,13 @@ function safeLogoPath(raw?: string): string {
   return external || "/images/companies/independent.svg";
 }
 
+function stripFencedCode(markdown: string): string {
+  return markdown.replace(/```[\s\S]*?```/g, "");
+}
+
 function parseListBlocks(markdown: string): Array<{ heading: string; fields: Record<string, string> }> {
-  const normalized = markdown.replace(/\r\n/g, "\n");
-  const mainPart = normalized.split(/\n---\n##\s+How to\b/i)[0] ?? normalized;
+  const normalized = stripFencedCode(markdown.replace(/\r\n/g, "\n"));
+  const mainPart = normalized.split(/\n---\s*\n+##\s+How to\b/i)[0] ?? normalized;
   const sections = mainPart.split(/^##\s+/m).slice(1);
   const items: Array<{ heading: string; fields: Record<string, string> }> = [];
 

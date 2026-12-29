@@ -81,7 +81,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
         <div className="collapse-inner">
           {experiences.length === 0 ? (
             <p className="px-4 py-5 font-mono text-[12px] text-[#737373]">
-              No companies listed yet. Add entries inside experience.md.
+              Experience coming soon.
             </p>
           ) : (
             <ul className="divide-y divide-[#262626]/80">

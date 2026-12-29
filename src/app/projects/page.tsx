@@ -23,7 +23,7 @@ export default async function ProjectsPage() {
       />
       {projects.length === 0 ? (
         <div className="surface-card rounded-[14px] border border-[#262626] p-8 text-center font-mono text-[12px] text-[#737373]">
-          No projects listed yet. Add entries inside projects.md.
+          Projects coming soon.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
