@@ -8,7 +8,13 @@ const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 export function sanitizeText(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
-  return value.replace(/\u0000/g, "").trim().slice(0, maxLen);
+  let text = value.replace(/\u0000/g, "").trim();
+  if (text.length > maxLen) {
+    text = text.slice(0, maxLen);
+    const last = text.charCodeAt(text.length - 1);
+    if (last >= 0xd800 && last <= 0xdbff) text = text.slice(0, -1);
+  }
+  return text;
 }
 
 export function isValidEmail(email: string): boolean {

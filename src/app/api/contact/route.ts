@@ -1,14 +1,41 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createCalBooking, getCalEventType } from "@/lib/cal";
+import {
+  getContactToEmail,
+  getNewsletterFromEmail,
+  isResendEmailConfigured,
+  sendResendEmail,
+} from "@/lib/resend";
 import { checkRateLimit, getClientIp, isValidEmail, isValidIsoDate, sanitizeText } from "@/lib/security";
-import { readJsonFile, writeJsonFile } from "@/lib/storage";
-import type { CallBooking } from "@/types/portfolio";
 
 export const dynamic = "force-dynamic";
 
-const INQUIRIES_FILE = "inquiries.json";
 const ALLOWED_FALLBACK_SLOTS = new Set(["10:00 UTC", "13:00 UTC", "16:00 UTC", "19:00 UTC", "Email only"]);
+
+function buildMailto(params: {
+  to: string;
+  name: string;
+  email: string;
+  topic: string;
+  date: string;
+  timeSlot: string;
+  notes: string;
+}): string {
+  const subject = `Project brief: ${params.topic}`;
+  const body = [
+    `Name: ${params.name}`,
+    `Email: ${params.email}`,
+    `Topic: ${params.topic}`,
+    `Preferred date: ${params.date || "TBD"}`,
+    `Preferred time: ${params.timeSlot || "Email only"}`,
+    "",
+    params.notes,
+  ].join("\n");
+  const safe = (value: string) =>
+    value.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "");
+  return `mailto:${safe(params.to)}?subject=${encodeURIComponent(safe(subject))}&body=${encodeURIComponent(safe(body))}`;
+}
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
@@ -74,34 +101,89 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please select a valid time slot." }, { status: 400 });
   }
 
-  const booking: CallBooking = {
-    id: calUid || randomUUID(),
+  const to = getContactToEmail();
+  const mailto = buildMailto({
+    to,
     name,
     email,
     topic,
     date: date || "TBD",
     timeSlot: timeSlot || (startIso ? startIso : "Email only"),
     notes,
-    createdAt: new Date().toISOString(),
-  };
+  });
 
-  const existing = await readJsonFile<CallBooking[]>(INQUIRIES_FILE, []);
-  try {
-    await writeJsonFile(INQUIRIES_FILE, [booking, ...existing]);
-  } catch {
-    // Still return success if Cal.com confirmed the booking.
-    if (!calSynced) {
-      return NextResponse.json({ error: "Unable to save request right now." }, { status: 500 });
+  if (!isResendEmailConfigured()) {
+    if (calSynced) {
+      return NextResponse.json(
+        {
+          booked: true,
+          calSynced,
+          reference: (calUid || randomUUID()).slice(0, 8),
+          date: date || "TBD",
+          timeSlot: timeSlot || (startIso ? startIso : "Email only"),
+        },
+        { status: 201 }
+      );
     }
+
+    return NextResponse.json({
+      booked: false,
+      fallback: "mailto",
+      mailto,
+      to,
+    });
+  }
+
+  const emailed = await sendResendEmail({
+    from: getNewsletterFromEmail(),
+    to,
+    reply_to: email,
+    subject: `Project brief from ${name}: ${topic}`,
+    text: [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Topic: ${topic}`,
+      `Preferred date: ${date || "TBD"}`,
+      `Preferred time: ${timeSlot || (startIso ? startIso : "Email only")}`,
+      calSynced ? `Cal.com booking: ${calUid || "confirmed"}` : "Cal.com booking: not created",
+      "",
+      notes,
+    ].join("\n"),
+  });
+
+  if (!emailed) {
+    if (calSynced) {
+      return NextResponse.json(
+        {
+          booked: true,
+          calSynced,
+          reference: (calUid || randomUUID()).slice(0, 8),
+          date: date || "TBD",
+          timeSlot: timeSlot || (startIso ? startIso : "Email only"),
+        },
+        { status: 201 }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        error: "Unable to send your brief right now. You can email it directly instead.",
+        fallback: "mailto",
+        mailto,
+        to,
+      },
+      { status: 502 }
+    );
   }
 
   return NextResponse.json(
     {
       booked: true,
       calSynced,
-      reference: booking.id.slice(0, 8),
-      date: booking.date,
-      timeSlot: booking.timeSlot,
+      emailed: true,
+      reference: (calUid || randomUUID()).slice(0, 8),
+      date: date || "TBD",
+      timeSlot: timeSlot || (startIso ? startIso : "Email only"),
     },
     { status: 201 }
   );

@@ -15,8 +15,9 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
     let active = true;
     fetch("/api/newsletter", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { count?: number } | null) => {
+      .then((data: { count?: number | null } | null) => {
         if (active && typeof data?.count === "number") setCount(data.count);
+        else if (active) setCount(null);
       })
       .catch(() => {});
     return () => {
@@ -39,7 +40,7 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
         error?: string;
         alreadySubscribed?: boolean;
         emailSent?: boolean;
-        count?: number;
+        count?: number | null;
       };
       if (!res.ok) {
         setStatus("error");
@@ -47,6 +48,7 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
         return;
       }
       if (typeof data.count === "number") setCount(data.count);
+      else setCount(null);
       setStatus("done");
       if (mode === "unsubscribe") {
         setMessage("Removed from the list. You won't receive future dispatches.");

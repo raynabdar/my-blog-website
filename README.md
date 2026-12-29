@@ -14,7 +14,7 @@ Minimalist dark developer portfolio, Markdown blogging platform, interactive 3D 
 - **Interactive 3D Bookshelf** with subtle Web Audio sound effects.
 - **Halftone Wordmark Footer** rendering interactive white `RAYN` dots.
 - **Cal.com integration** (`https://cal.com/raynabdar/quick-meet`) + direct project brief fallback.
-- **Functional newsletter** with subscribe / unsubscribe and optional Resend welcome emails.
+- **Functional newsletter** with subscribe / unsubscribe stored in Resend Contacts, plus welcome emails. Setup: `docs/email-setup.md`.
 - **Hardened security**: strict CSP, HSTS, `X-Frame-Options`, `nosniff`, rate limiting, honeypots, and server-only secrets.
 
 ## Getting Started
@@ -22,7 +22,7 @@ Minimalist dark developer portfolio, Markdown blogging platform, interactive 3D 
 ```bash
 npm install
 cp .env.example .env.local
-# add your CAL_API_KEY and optional RESEND_API_KEY in .env.local
+# add CAL_API_KEY and Resend vars from docs/email-setup.md in .env.local
 npm run dev
 ```
 

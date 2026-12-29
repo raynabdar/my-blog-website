@@ -57,7 +57,21 @@ export function ContactSection() {
         reference?: string;
         date?: string;
         timeSlot?: string;
+        fallback?: string;
+        mailto?: string;
+        to?: string;
       };
+      if (data.fallback === "mailto" && data.mailto) {
+        window.location.href = data.mailto;
+        setStatus("done");
+        const recipient = typeof data.to === "string" && data.to.trim() ? data.to.trim() : "";
+        setFeedback(
+          recipient
+            ? `Opening your email app with this brief prefilled for ${recipient}. Send the message to finish.`
+            : "Opening your email app with this brief prefilled. Send the message to finish."
+        );
+        return;
+      }
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Could not submit your request.");
@@ -65,7 +79,7 @@ export function ContactSection() {
       }
       setStatus("done");
       setFeedback(
-        `Request #${data.reference || "ok"} saved for ${data.date || "TBD"} (${data.timeSlot || "Email only"}). I'll follow up at ${email}.`
+        `Brief sent for ${data.date || "TBD"} (${data.timeSlot || "Email only"}). I'll follow up at ${email}.`
       );
       setName("");
       setEmail("");
