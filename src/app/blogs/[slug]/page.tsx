@@ -5,6 +5,7 @@ import { MarkdownBlocks } from "@/components/ui/MarkdownBlocks";
 import { RecommendButton } from "@/components/ui/RecommendButton";
 import { getBlogBySlug, getRecommendedBlogs } from "@/lib/content";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
+import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +16,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const post = await getBlogBySlug(slug);
   if (!post) return { title: "Post not found" };
 
+  const image = post.coverImage
+    ? { url: post.coverImage, alt: post.title }
+    : DEFAULT_OG_IMAGE;
+
   return {
-    title: post.title,
-    description: post.excerpt,
-    keywords: [...post.tags, post.category, PROFILE.name, PROFILE.handle],
-    alternates: { canonical: `/blogs/${post.slug}` },
+    ...pageMetadata({
+      title: post.title,
+      description: post.excerpt,
+      path: `/blogs/${post.slug}`,
+    }),
     openGraph: {
       type: "article",
       title: post.title,
@@ -28,13 +34,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [PROFILE.name],
-      tags: post.tags,
-      ...(post.coverImage ? { images: [{ url: post.coverImage }] } : {}),
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      images: [image.url],
     },
   };
 }
@@ -61,7 +67,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     articleSection: post.category,
     keywords: post.tags.join(", "),
     url: `${SITE_URL}/blogs/${post.slug}`,
-    ...(post.coverImage ? { image: post.coverImage } : {}),
+    image: post.coverImage || `${SITE_URL}/images/me.jpeg`,
     author: {
       "@type": "Person",
       name: PROFILE.name,

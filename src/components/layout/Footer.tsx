@@ -24,6 +24,8 @@ const COLUMNS: FooterColumn[] = [
       { label: "Newsletter", href: "/newsletter" },
       { label: "Book a call", href: "/contact" },
       { label: "GitHub", href: PROFILE.socials.github, external: true },
+      { label: "X", href: PROFILE.socials.x, external: true },
+      { label: "LinkedIn", href: PROFILE.socials.linkedin, external: true },
     ],
   },
 ];
@@ -33,7 +35,7 @@ export function Footer() {
     <HalftoneWordmarkFooter
       wordmark="RAYN"
       label={`–;–( + ${PROFILE.handle} )`}
-      meta="AI apps, SaaS & clean craft"
+      meta="Founder · AI products & studios"
       columns={COLUMNS}
       preset="night"
       palette={{ background: "rgba(11, 11, 12, 0.88)", ink: "#ffffff", warm: "#a78bfa" }}

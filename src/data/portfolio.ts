@@ -7,9 +7,11 @@ export const SITE_URL =
 export const PROFILE = {
   handle: "raynabdar",
   name: "Rayn Abdar",
-  role: "Software Developer & AI Product Engineer",
+  role: "Founder & CEO",
   location: "Remote · Worldwide",
   email: "hey@raynabdar.me",
+  photo: "/images/me.jpeg",
+  bio: "I'm Rayn Abdar (@raynabdar). I'm Founder and CEO of Miux Studio, a studio that designs and builds AI products, automation (AaaS), and brands that help businesses scale. I'm Founder and CEO of Qorlif, where I am the main app builder. I'm building Wefix.codes, an open-source AI coding agent that builds and fixes code, launching January 2027. I'm CEO and software engineer at CLOI, Founder, CEO, and software engineer at HeyTrua, and Founder and creative director of Webfrel. Side projects include Keybird (built on one.js), Splice, Blayer, Blurp, Bubble, and XO Blocker.",
   socials: {
     github: "https://github.com/raynabdar",
     x: "https://x.com/raynabdar",
@@ -27,6 +29,7 @@ export const STARTUPS: Startup[] = [
       "Design & development studio/agency building AI products, automation (AaaS) and brands that help businesses scale.",
     url: "https://miux.studio",
     kind: "studio",
+    logo: "/images/companies/miux-studio.svg",
   },
   {
     name: "Qorlif",
@@ -34,6 +37,7 @@ export const STARTUPS: Startup[] = [
     period: "Present",
     summary: "qorlif.tech · @Qorlif. Main app builder.",
     url: "https://qorlif.tech",
+    logo: "/images/companies/qorlif.svg",
   },
   {
     name: "Wefix.codes",
@@ -42,22 +46,26 @@ export const STARTUPS: Startup[] = [
     period: "Launching Jan 2027",
     summary: "Open-source AI coding agent that builds and fixes code. wefix.codes · @wefixcodes.",
     url: "https://wefix.codes",
+    logo: "/images/companies/wefix-codes.svg",
   },
   {
     name: "CLOI",
     role: "CEO · Software Engineer",
     period: "Present",
+    logo: "/images/companies/cloi.svg",
   },
   {
     name: "HeyTrua",
     role: "Founder · CEO · Software Engineer",
     period: "Present",
+    logo: "/images/companies/heytrua.svg",
   },
   {
     name: "Webfrel",
     role: "Founder & Creative Director",
     period: "Present",
     kind: "studio",
+    logo: "/images/companies/webfrel.svg",
   },
 ];
 

@@ -4,12 +4,13 @@ import { MotionReveal } from "@/components/ui/MotionReveal";
 import { ContributionGraph } from "@/components/sections/ContributionGraph";
 import { PROFILE } from "@/data/portfolio";
 import { getGithubContributions } from "@/lib/github";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contributions",
   description: "Recent public GitHub contribution graph and engineering activity by Rayn Abdar.",
-  alternates: { canonical: "/contributions" },
-};
+  path: "/contributions",
+});
 
 export default async function ContributionsPage() {
   const contributions = await getGithubContributions(PROFILE.handle);

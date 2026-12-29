@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { BookshelfSection } from "@/components/sections/BookshelfSection";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Bookshelf",
   description: "Books that shaped how Rayn Abdar designs systems, writes software, and builds products.",
-  alternates: { canonical: "/bookshelf" },
-};
+  path: "/bookshelf",
+});
 
 export default function BookshelfPage() {
   return (

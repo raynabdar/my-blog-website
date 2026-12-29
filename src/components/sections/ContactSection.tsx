@@ -245,13 +245,13 @@ export function ContactSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex items-center gap-4 font-mono text-[11.5px] text-[#737373]">
-                <a href={PROFILE.socials.github} target="_blank" rel="noopener noreferrer" className="hover:text-[#ededed]">
+                <a href={PROFILE.socials.github} target="_blank" rel="me noopener noreferrer" className="hover:text-[#ededed]">
                   GitHub ↗
                 </a>
-                <a href={PROFILE.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#ededed]">
+                <a href={PROFILE.socials.linkedin} target="_blank" rel="me noopener noreferrer" className="hover:text-[#ededed]">
                   LinkedIn ↗
                 </a>
-                <a href={PROFILE.socials.x} target="_blank" rel="noopener noreferrer" className="hover:text-[#ededed]">
+                <a href={PROFILE.socials.x} target="_blank" rel="me noopener noreferrer" className="hover:text-[#ededed]">
                   X ↗
                 </a>
               </div>
