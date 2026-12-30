@@ -5,17 +5,17 @@ Every push to GitHub updates the homepage `experience/` folder and `/experience`
 
 ---
 
+## Qorlif
+- role: Co-founder & CTO
+- period: Present
+- logo: /images/companies/qorlif.svg
+- summary: qorlif.tech · @Qorlif. Main app builder.
+
 ## Miux Studio
 - role: Founder & CEO
 - period: Present
 - logo: /images/companies/miux-studio.svg
 - summary: Design & development studio/agency building AI products, automation (AaaS) and brands that help businesses scale. miux.studio
-
-## Qorlif
-- role: Founder & CEO
-- period: Present
-- logo: /images/companies/qorlif.svg
-- summary: qorlif.tech · @Qorlif. Main app builder.
 
 ## Wefix.codes
 - role: Founder · Software Engineer · Product Designer

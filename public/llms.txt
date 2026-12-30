@@ -1,6 +1,6 @@
 # Rayn Abdar (@raynabdar)
 
-> I'm Rayn Abdar (@raynabdar). I'm Founder and CEO of Miux Studio, a studio that designs and builds AI products, automation (AaaS), and brands that help businesses scale. I'm Founder and CEO of Qorlif, where I am the main app builder. I'm building Wefix.codes, an open-source AI coding agent that builds and fixes code, launching January 2027. I'm CEO and software engineer at CLOI, Founder, CEO, and software engineer at HeyTrua, and Founder and creative director of Webfrel. Side projects include Keybird (built on one.js), Splice, Blayer, Blurp, Bubble, and XO Blocker.
+> I'm Rayn Abdar (@raynabdar). I'm Founder and CEO of Miux Studio, a studio that designs and builds AI products, automation (AaaS), and brands that help businesses scale. I'm Co-founder and CTO of Qorlif, where I am the main app builder. I'm building Wefix.codes, an open-source AI coding agent that builds and fixes code, launching January 2027. I'm CEO and software engineer at CLOI, Founder, CEO, and software engineer at HeyTrua, and Founder and creative director of Webfrel. Side projects include Keybird (built on one.js), Splice, Blayer, Blurp, Bubble, and XO Blocker.
 
 ## About
 - Name: Rayn Abdar
@@ -13,8 +13,8 @@
 - Photo: https://www.raynabdar.me/images/me.jpeg
 
 ## Companies
+- Qorlif (https://qorlif.tech, @Qorlif): Co-founder & CTO. Main app builder.
 - Miux Studio (https://miux.studio): Founder & CEO. Design and development studio/agency building AI products, automation (AaaS), and brands that help businesses scale.
-- Qorlif (https://qorlif.tech, @Qorlif): Founder & CEO. Main app builder.
 - Wefix.codes (https://wefix.codes, @wefixcodes): Founder, Software Engineer, Product Designer. Open-source AI coding agent that builds and fixes code, launching January 2027.
 - CLOI: CEO, Software Engineer.
 - HeyTrua: Founder, CEO, Software Engineer.
@@ -31,7 +31,7 @@
 ## Key Sections & Pages
 - [Home](/): Bio, experience, projects, blogs, bookshelf, records, newsletter, and book a call.
 - [Projects](/projects): Keybird, Splice, Blayer, Blurp, Bubble, XO Blocker.
-- [Startups](/startups): Miux Studio, Qorlif, Wefix.codes, CLOI, HeyTrua, Webfrel.
+- [Startups](/startups): Qorlif, Miux Studio, Wefix.codes, CLOI, HeyTrua, Webfrel.
 - [Experience](/experience): Companies and roles.
 - [Blogs](/blogs): Essays and notes.
 - [Bookshelf](/bookshelf): Books.

@@ -75,8 +75,8 @@ export function pageMetadata({
 
 export function personJsonLd() {
   const organizations = [
-    { name: "Miux Studio", url: "https://miux.studio" },
     { name: "Qorlif", url: "https://qorlif.tech" },
+    { name: "Miux Studio", url: "https://miux.studio" },
     { name: "Wefix.codes", url: "https://wefix.codes" },
     { name: "CLOI" },
     { name: "HeyTrua" },

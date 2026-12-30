@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Experience",
-  description: "Companies and roles led by Rayn Abdar, including Miux Studio, Qorlif, Wefix.codes, CLOI, HeyTrua, and Webfrel.",
+  description: "Companies and roles led by Rayn Abdar, including Qorlif, Miux Studio, Wefix.codes, CLOI, HeyTrua, and Webfrel.",
   path: "/experience",
 });
 
