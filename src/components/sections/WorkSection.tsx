@@ -63,7 +63,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                 onClick={() => setActiveIdx(idx)}
                 className="grid w-full cursor-pointer grid-cols-[64px_1fr] items-center gap-4 px-3.5 py-3.5 text-left sm:grid-cols-[76px_1fr_auto]"
               >
-                <div className="h-[44px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-[#262626] bg-[#111111] sm:h-[50px] sm:w-[76px]">
+                <div className="h-[44px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-[#262626] bg-black sm:h-[50px] sm:w-[76px]">
                   <PatternCanvas pattern={proj.pattern} width={152} height={100} seedOffset={idx * 0.7} />
                 </div>
 
@@ -71,7 +71,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                   <div className="mb-0.5 flex flex-wrap items-center gap-2">
                     <span className="text-[14.5px] font-medium text-[#ededed]">{proj.title}</span>
                     {proj.badge && (
-                      <span className="rounded-[6px] border border-[#262626] bg-[#161618] px-1.5 py-[1px] font-mono text-[11px] text-[#a1a1a1]">
+                      <span className="rounded-[6px] border border-[#262626] bg-black px-1.5 py-[1px] font-mono text-[11px] text-[#a1a1a1]">
                         {proj.badge}
                       </span>
                     )}
@@ -112,18 +112,18 @@ export function WorkSection({ projects }: WorkSectionProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm sm:p-6"
         >
           <div className="modal-animate surface-card max-h-[90vh] w-full max-w-[580px] overflow-y-auto rounded-[18px] border border-[#34343c] shadow-2xl">
-            <div className="relative h-[210px] w-full overflow-hidden border-b border-[#262626] bg-[#111113]">
+            <div className="relative h-[210px] w-full overflow-hidden border-b border-[#262626] bg-black">
               <PatternCanvas pattern={activeProject.pattern} width={580} height={210} animate />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111112] via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
               <button
                 type="button"
                 onClick={() => setActiveIdx(null)}
-                className="absolute top-3.5 right-3.5 cursor-pointer rounded-[8px] border border-[#34343c] bg-[#0b0b0c]/85 px-2.5 py-1 font-mono text-[11.5px] text-[#c4c4c4] backdrop-blur-md transition-colors hover:border-[#ededed] hover:text-white"
+                className="absolute top-3.5 right-3.5 cursor-pointer rounded-[8px] border border-[#34343c] bg-black/85 px-2.5 py-1 font-mono text-[11.5px] text-[#c4c4c4] backdrop-blur-md transition-colors hover:border-[#ededed] hover:text-white"
               >
                 [close]
               </button>
               {activeProject.badge && (
-                <span className="absolute bottom-3.5 left-5 rounded-[7px] border border-[#34343c] bg-[#0b0b0c]/85 px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider text-[#ededed] backdrop-blur-md">
+                <span className="absolute bottom-3.5 left-5 rounded-[7px] border border-[#34343c] bg-black/85 px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-wider text-[#ededed] backdrop-blur-md">
                   {activeProject.badge}
                 </span>
               )}
@@ -148,7 +148,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                   {activeProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[7px] border border-[#2a2a30] bg-[#16161a]/90 px-2 py-0.5 font-mono text-[11px] text-[#a1a1a1]"
+                      className="rounded-[7px] border border-[#2a2a30] bg-black/90 px-2 py-0.5 font-mono text-[11px] text-[#a1a1a1]"
                     >
                       #{tag}
                     </span>
@@ -173,7 +173,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                       href={activeProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[10px] border border-[#34343c] bg-[#17171b]/90 px-4 py-2 font-mono text-[12px] text-[#ededed] transition-colors hover:border-[#ededed]"
+                      className="inline-flex items-center gap-2 rounded-[10px] border border-[#34343c] bg-black/90 px-4 py-2 font-mono text-[12px] text-[#ededed] transition-colors hover:border-[#ededed]"
                     >
                       Check GitHub Repo ↗
                     </a>

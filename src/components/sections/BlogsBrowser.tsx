@@ -30,7 +30,7 @@ export function BlogsBrowser({ initialPosts }: BlogsBrowserProps) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search posts..."
           aria-label="Search blogs"
-          className="h-9 w-full rounded-[10px] border border-[#2a2a2e] bg-[#0b0b0c]/90 px-3 font-mono text-[12px] text-[#ededed] placeholder:text-[#737373] transition-colors focus:border-[#ededed] focus:outline-none"
+          className="h-9 w-full rounded-[10px] border border-[#2a2a2e] bg-black/90 px-3 font-mono text-[12px] text-[#ededed] placeholder:text-[#737373] transition-colors focus:border-[#ededed] focus:outline-none"
         />
       </div>
 

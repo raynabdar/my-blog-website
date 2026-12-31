@@ -60,7 +60,7 @@ export function RecommendButton({ slug, initialCount }: RecommendButtonProps) {
       className={`inline-flex cursor-pointer items-center gap-2 rounded-[10px] border px-3.5 py-2 font-mono text-[12px] transition-all duration-200 disabled:opacity-60 ${
         recommended
           ? "border-[#ededed] bg-[#ededed] text-[#0a0a0a]"
-          : "border-[#333333] bg-[#141416]/90 text-[#ededed] hover:border-[#ededed]"
+          : "border-[#333333] bg-black/90 text-[#ededed] hover:border-[#ededed]"
       }`}
     >
       <span aria-hidden="true">▲</span>

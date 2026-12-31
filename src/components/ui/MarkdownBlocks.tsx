@@ -11,7 +11,7 @@ function renderInlineCode(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded-[6px] border border-[#2c2c30] bg-[#161618]/90 px-1.5 py-0.5 font-mono text-[12.5px] text-[#ededed]"
+          className="rounded-[6px] border border-[#2c2c30] bg-black/90 px-1.5 py-0.5 font-mono text-[12.5px] text-[#ededed]"
         >
           {part.slice(1, -1)}
         </code>
@@ -52,7 +52,7 @@ export function MarkdownBlocks({ content }: MarkdownBlocksProps) {
               className="block max-h-[420px] w-full object-cover"
             />
             {alt && (
-              <figcaption className="border-t border-[#262626] bg-[#111112]/88 px-3.5 py-2 font-mono text-[11px] text-[#8a8a8a]">
+              <figcaption className="border-t border-[#262626] bg-black/88 px-3.5 py-2 font-mono text-[11px] text-[#8a8a8a]">
                 {alt}
               </figcaption>
             )}

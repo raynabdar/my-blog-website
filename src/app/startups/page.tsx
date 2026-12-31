@@ -28,7 +28,7 @@ export default function StartupsPage() {
                     alt={`${startup.name} logo`}
                     width={44}
                     height={44}
-                    className="mt-0.5 h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                    className="mt-0.5 h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-black object-cover"
                   />
                 ) : null}
                 <div>
