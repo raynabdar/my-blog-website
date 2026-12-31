@@ -1,14 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export function NewsletterSection({ standalone = false }: { standalone?: boolean }) {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [mode, setMode] = useState<"subscribe" | "unsubscribe">("subscribe");
+  const [count, setCount] = useState<number | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/newsletter", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { count?: number | null } | null) => {
+        if (active && typeof data?.count === "number") setCount(data.count);
+        else if (active) setCount(null);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +40,15 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
         error?: string;
         alreadySubscribed?: boolean;
         emailSent?: boolean;
+        count?: number | null;
       };
       if (!res.ok) {
         setStatus("error");
         setMessage(data.error || "Could not process request. Try again.");
         return;
       }
+      if (typeof data.count === "number") setCount(data.count);
+      else setCount(null);
       setStatus("done");
       if (mode === "unsubscribe") {
         setMessage("Removed from the list. You won't receive future dispatches.");
@@ -81,6 +99,11 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
               No noise, no spam—just practical essays and release logs once or twice a month.
             </p>
           </div>
+          {count !== null && (
+            <span className="shrink-0 rounded-[8px] border border-[#2a2a2e] bg-[#161618]/90 px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#a1a1a1]">
+              {count} subscriber{count === 1 ? "" : "s"}
+            </span>
+          )}
         </div>
 
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row">

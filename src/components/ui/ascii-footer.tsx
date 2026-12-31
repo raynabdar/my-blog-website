@@ -55,7 +55,7 @@ export function AsciiEditorialShowcase({
     { label: "Records", href: "/records" },
   ],
   connectLinks = [],
-  officialSiteUrl = "https://raynabdar.me",
+  officialSiteUrl = "https://www.raynabdar.me",
   bookingEmail = "hey@raynabdar.me",
 }: AsciiEditorialShowcaseProps) {
   const [dhakaTime, setDhakaTime] = useState("--:--:--");
@@ -69,8 +69,7 @@ export function AsciiEditorialShowcase({
   }, []);
 
   return (
-    <footer
-      aria-label={`${displayBrand} site footer`}
+    <div
       className="ascii-footer relative w-full overflow-x-clip border-t border-[#262626] px-2 antialiased"
     >
       <div className="w-full border-b border-[#262626]">
@@ -139,7 +138,7 @@ export function AsciiEditorialShowcase({
       </div>
 
       <div aria-hidden="true" className="h-6 sm:h-4" />
-    </footer>
+    </div>
   );
 }
 

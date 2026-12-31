@@ -45,7 +45,7 @@ export default async function HomePage() {
           />
 
           <p className="mb-6 max-w-[640px] text-[14px] leading-relaxed text-[#a1a1a1] sm:text-[14.5px]">
-            Founder &amp; engineer building AI products and focused software.
+            {PROFILE.bio}
           </p>
         </MotionReveal>
 

@@ -108,7 +108,7 @@ export default function RootLayout({
           <Header />
           <main id="main">{children}</main>
         </div>
-        <div className="relative z-10 w-full">
+        <div className="relative z-[1] w-full">
           <Footer />
         </div>
       </body>

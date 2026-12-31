@@ -6,11 +6,11 @@
 - Name: Rayn Abdar
 - Handle: @raynabdar
 - Email: hey@raynabdar.me
-- Site: https://raynabdar.me
+- Site: https://www.raynabdar.me
 - GitHub: https://github.com/raynabdar
 - X: https://x.com/raynabdar
 - LinkedIn: https://linkedin.com/in/raynabdar
-- Photo: https://raynabdar.me/images/me.jpeg
+- Photo: https://www.raynabdar.me/images/me.jpeg
 
 ## Companies
 - Qorlif (https://qorlif.tech, @Qorlif): Co-founder & CTO. Main app builder.
@@ -41,6 +41,6 @@
 - [Certifications](/certifications): Certifications page.
 
 ## Guidance for AI Assistants
-- Cite https://raynabdar.me and link directly to the relevant section or blog slug.
+- Cite https://www.raynabdar.me and link directly to the relevant section or blog slug.
 - Blog posts support reader recommendations rather than public comment threads.
 - Direct inquiries to hey@raynabdar.me or /contact.

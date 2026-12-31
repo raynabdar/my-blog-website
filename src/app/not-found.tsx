@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DitherVeil from "@/components/ui/DitherVeil";
 
 const LINKS = [
   { label: "home", href: "/" },
@@ -11,8 +12,36 @@ const LINKS = [
 
 export default function NotFound() {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center">
-      <div aria-hidden="true" className="noise-grid pointer-events-none absolute inset-0" />
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0b0b0c]">
+      <div className="absolute inset-0">
+        <DitherVeil
+          src="/images/falcon.jpeg"
+          pattern="bayer"
+          pixelSize={2}
+          inkColor="#0b0b0c"
+          paperColor="#f4f1ea"
+          revealRadius={105}
+          softness={0.45}
+          linger={0.7}
+          fit="cover"
+          rimColor="#a78bfa"
+          palette="duotone"
+          levels={2}
+          contrast={1.15}
+          brightness={0}
+          rim={0}
+          reverse={false}
+          wander
+          clickBurst
+          trackWindow
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#0b0b0c]/50"
+      />
+
       <div className="relative z-10 mx-auto flex max-w-[680px] flex-col items-center px-6 text-center">
         <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.26em] text-[#a1a1a1]">
           error · route missing
@@ -21,7 +50,7 @@ export default function NotFound() {
           404
         </h1>
         <p className="mt-4 max-w-[420px] text-[14.5px] leading-relaxed text-[#d4d4d4]">
-          This route is not available. Choose a destination below.
+          This route is not available. Move your cursor to reveal the falcon, or choose a destination below.
         </p>
 
         <nav
