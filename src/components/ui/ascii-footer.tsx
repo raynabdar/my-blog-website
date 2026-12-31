@@ -69,7 +69,8 @@ export function AsciiEditorialShowcase({
   }, []);
 
   return (
-    <div
+    <footer
+      aria-label={`${displayBrand} site footer`}
       className="ascii-footer relative w-full overflow-x-clip border-t border-[#262626] px-2 antialiased"
     >
       <div className="w-full border-b border-[#262626]">
@@ -138,7 +139,7 @@ export function AsciiEditorialShowcase({
       </div>
 
       <div aria-hidden="true" className="h-6 sm:h-4" />
-    </div>
+    </footer>
   );
 }
 
