@@ -33,6 +33,7 @@ export function pageMetadata({
     keywords: [
       PROFILE.name,
       PROFILE.handle,
+      ...PROFILE.aliases,
       "Miux Studio",
       "Qorlif",
       "Wefix.codes",
@@ -90,7 +91,7 @@ export function personJsonLd() {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: PROFILE.name,
-        alternateName: PROFILE.handle,
+        alternateName: [PROFILE.handle, ...PROFILE.aliases],
         url: SITE_URL,
         image: `${SITE_URL}/images/me.jpeg`,
         email: PROFILE.email,

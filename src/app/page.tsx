@@ -41,6 +41,7 @@ export default async function HomePage() {
           <HeroNameBadge
             name={PROFILE.name}
             handle={PROFILE.handle}
+            aliases={PROFILE.aliases}
             avatarSrc="/images/me.jpeg"
             initialUnlocked={avatarUnlocked}
           />

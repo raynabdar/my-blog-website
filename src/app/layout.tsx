@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   keywords: [
     PROFILE.name,
     PROFILE.handle,
+    ...PROFILE.aliases,
     "Miux Studio",
     "Qorlif",
     "Wefix.codes",

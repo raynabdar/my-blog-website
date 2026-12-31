@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 interface HeroNameBadgeProps {
   name: string;
   handle: string;
+  aliases?: string[];
   avatarSrc?: string;
   initialUnlocked?: boolean;
 }
@@ -25,6 +26,7 @@ function persistUnlockedCookie() {
 export function HeroNameBadge({
   name,
   handle,
+  aliases = [],
   avatarSrc = "/images/me.jpeg",
   initialUnlocked = false,
 }: HeroNameBadgeProps) {
@@ -72,6 +74,11 @@ export function HeroNameBadge({
             @{handle}
           </span>
         </div>
+        {aliases.length > 0 ? (
+          <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#737373] sm:text-[11.5px]">
+            Also known as {aliases.join(" · ")}
+          </p>
+        ) : null}
       </div>
     </div>
   );
