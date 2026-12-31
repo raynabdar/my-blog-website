@@ -13,7 +13,7 @@ interface PatternCanvasProps {
 
 function renderPattern(ctx: CanvasRenderingContext2D, w: number, h: number, pattern: PatternType, t: number) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#111111";
+  ctx.fillStyle = "#000000";
   ctx.fillRect(0, 0, w, h);
   ctx.strokeStyle = "#ededed";
   ctx.fillStyle = "#ededed";

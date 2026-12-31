@@ -106,12 +106,12 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                           alt={`${item.company} logo`}
                           width={40}
                           height={40}
-                          className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                          className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-black object-cover"
                         />
                       ) : (
                         <span
                           aria-hidden="true"
-                          className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-[#141414] font-mono text-[12px] text-[#a1a1a1]"
+                          className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-black font-mono text-[12px] text-[#a1a1a1]"
                         >
                           {item.company.slice(0, 1)}
                         </span>
@@ -134,7 +134,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
 
                     <div className="collapse-panel" data-open={isOpen ? "true" : "false"}>
                       <div className="collapse-inner">
-                        <div className="border-t border-[#202020] bg-[#0e0e10]/70 px-3.5 py-3 sm:pl-[68px] sm:pr-4">
+                        <div className="border-t border-[#202020] bg-black/70 px-3.5 py-3 sm:pl-[68px] sm:pr-4">
                           <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[#8a8a8a]">
                             {item.started && <span>Started {item.started}</span>}
                             {item.duration && <span>· {item.duration}</span>}
@@ -148,7 +148,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                               {item.stack.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-[6px] border border-[#262626] bg-[#161618]/90 px-2 py-0.5 font-mono text-[10.5px] text-[#a1a1a1]"
+                                  className="rounded-[6px] border border-[#262626] bg-black/90 px-2 py-0.5 font-mono text-[10.5px] text-[#a1a1a1]"
                                 >
                                   {tech}
                                 </span>
@@ -184,12 +184,12 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                               alt={`${item.company} logo`}
                               width={40}
                               height={40}
-                              className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                              className="h-10 w-10 shrink-0 rounded-[9px] border border-[#262626] bg-black object-cover"
                             />
                           ) : (
                             <span
                               aria-hidden="true"
-                              className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-[#141414] font-mono text-[12px] text-[#a1a1a1]"
+                              className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-black font-mono text-[12px] text-[#a1a1a1]"
                             >
                               {item.company.slice(0, 1)}
                             </span>
@@ -204,7 +204,7 @@ export function ExperienceFolder({ experiences }: ExperienceFolderProps) {
                         </button>
                         <div className="collapse-panel" data-open={isOpen ? "true" : "false"}>
                           <div className="collapse-inner">
-                            <div className="border-t border-[#202020] bg-[#0e0e10]/70 px-3.5 py-3 sm:pl-[68px] sm:pr-4">
+                            <div className="border-t border-[#202020] bg-black/70 px-3.5 py-3 sm:pl-[68px] sm:pr-4">
                               {item.summary ? (
                                 <p className="text-[13px] leading-relaxed text-[#a1a1a1]">{item.summary}</p>
                               ) : null}

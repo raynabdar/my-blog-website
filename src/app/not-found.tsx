@@ -12,13 +12,13 @@ const LINKS = [
 
 export default function NotFound() {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0b0b0c]">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black">
       <div className="absolute inset-0">
         <DitherVeil
           src="/images/falcon.jpeg"
           pattern="bayer"
           pixelSize={2}
-          inkColor="#0b0b0c"
+          inkColor="#000000"
           paperColor="#f4f1ea"
           revealRadius={105}
           softness={0.45}
@@ -39,7 +39,7 @@ export default function NotFound() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#0b0b0c]/50"
+        className="pointer-events-none absolute inset-0 bg-black/50"
       />
 
       <div className="relative z-10 mx-auto flex max-w-[680px] flex-col items-center px-6 text-center">

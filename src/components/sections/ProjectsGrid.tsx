@@ -34,7 +34,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <h2 className="text-[16px] font-semibold text-[#ededed]">{project.title}</h2>
                   {project.badge && (
-                    <span className="rounded-[6px] border border-[#262626] bg-[#161618] px-1.5 py-0.5 font-mono text-[10.5px] text-[#a1a1a1]">
+                    <span className="rounded-[6px] border border-[#262626] bg-black px-1.5 py-0.5 font-mono text-[10.5px] text-[#a1a1a1]">
                       {project.badge}
                     </span>
                   )}

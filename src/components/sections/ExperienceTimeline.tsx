@@ -26,7 +26,7 @@ export function ExperienceTimeline({ experiences }: { experiences: Experience[] 
         {visible.map((item, idx) => (
           <MotionReveal key={`${item.company}-${item.period}`} delay={idx * 0.09}>
             <article className="surface-card relative mb-8 rounded-[14px] border border-[#262626] p-5">
-              <span className="absolute -left-[27px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[#0a0a0a] bg-[#ededed] ring-1 ring-[#ededed]" />
+              <span className="absolute -left-[27px] top-6 h-2.5 w-2.5 rounded-full border-2 border-black bg-[#ededed] ring-1 ring-[#ededed]" />
               <div className="flex items-start gap-3.5">
                 {item.logo ? (
                   <img
@@ -34,12 +34,12 @@ export function ExperienceTimeline({ experiences }: { experiences: Experience[] 
                     alt={`${item.company} logo`}
                     width={44}
                     height={44}
-                    className="h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-[#141414] object-cover"
+                    className="h-11 w-11 shrink-0 rounded-[9px] border border-[#262626] bg-black object-cover"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-[#141414] font-mono text-[13px] text-[#a1a1a1]"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-[9px] border border-[#262626] bg-black font-mono text-[13px] text-[#a1a1a1]"
                   >
                     {item.company.slice(0, 1)}
                   </span>
@@ -65,7 +65,7 @@ export function ExperienceTimeline({ experiences }: { experiences: Experience[] 
                   {item.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-[7px] border border-[#262626] bg-[#18181b] px-2.5 py-1 font-mono text-[10.5px] text-[#a1a1a1]"
+                      className="rounded-[7px] border border-[#262626] bg-black px-2.5 py-1 font-mono text-[10.5px] text-[#a1a1a1]"
                     >
                       {tech}
                     </span>

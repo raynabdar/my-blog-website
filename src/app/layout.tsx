@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AmbientMusic } from "@/components/ui/AmbientMusic";
 import { BackgroundVeil } from "@/components/ui/BackgroundVeil";
 import { PROFILE, SITE_URL } from "@/data/portfolio";
 import { DEFAULT_OG_IMAGE, personJsonLd } from "@/lib/seo";
@@ -11,7 +12,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -91,7 +92,7 @@ export default function RootLayout({
         <link rel="me" href={PROFILE.socials.github} />
         <link rel="me" href={PROFILE.socials.linkedin} />
       </head>
-      <body className="relative flex min-h-screen flex-col bg-[#0b0b0c] font-sans text-[15px] leading-relaxed text-[#ededed]">
+      <body className="relative flex min-h-screen flex-col bg-black font-sans text-[15px] leading-relaxed text-[#ededed]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -99,6 +100,7 @@ export default function RootLayout({
           }}
         />
         <BackgroundVeil />
+        <AmbientMusic />
         <a
           href="#main"
           className="fixed top-2 -left-[9999px] z-50 bg-[#ededed] px-2.5 py-1.5 font-mono text-xs text-[#0a0a0a] focus:left-4"

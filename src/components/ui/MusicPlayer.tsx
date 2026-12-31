@@ -102,7 +102,7 @@ export function MusicPlayer({ tracks, standalone = false }: MusicPlayerProps) {
                 <span className="truncate text-[14px] font-medium text-[#ededed]">{track.title}</span>
                 <span className="whitespace-nowrap text-[12.5px] text-[#a1a1a1]">{track.artist}</span>
               </div>
-              <span className="shrink-0 rounded-[7px] border border-[#2a2a2e] bg-[#161618]/80 px-2 py-0.5 font-mono text-[11px] text-[#a1a1a1]">
+              <span className="shrink-0 rounded-[7px] border border-[#2a2a2e] bg-black/80 px-2 py-0.5 font-mono text-[11px] text-[#a1a1a1]">
                 {isPlaying ? "[playing]" : "[ready]"}
               </span>
             </div>
@@ -141,7 +141,7 @@ export function MusicPlayer({ tracks, standalone = false }: MusicPlayerProps) {
                 <button
                   type="button"
                   onClick={togglePlay}
-                  className="cursor-pointer rounded-[8px] border border-[#2e2e34] bg-[#18181c]/90 px-2.5 py-1 text-[#ededed] transition-colors hover:border-[#ededed]"
+                  className="cursor-pointer rounded-[8px] border border-[#2e2e34] bg-black/90 px-2.5 py-1 text-[#ededed] transition-colors hover:border-[#ededed]"
                 >
                   {isPlaying ? "[pause]" : "[play]"}
                 </button>

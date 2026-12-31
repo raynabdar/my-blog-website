@@ -100,7 +100,7 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
             </p>
           </div>
           {count !== null && (
-            <span className="shrink-0 rounded-[8px] border border-[#2a2a2e] bg-[#161618]/90 px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#a1a1a1]">
+            <span className="shrink-0 rounded-[8px] border border-[#2a2a2e] bg-black/90 px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#a1a1a1]">
               {count} subscriber{count === 1 ? "" : "s"}
             </span>
           )}
@@ -123,7 +123,7 @@ export function NewsletterSection({ standalone = false }: { standalone?: boolean
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@domain.com"
             aria-label="Email address"
-            className="min-w-0 flex-1 rounded-[10px] border border-[#262626] bg-[#0a0a0a]/90 px-3.5 py-2 font-mono text-[12.5px] text-[#ededed] placeholder:text-[#737373] focus:border-[#ededed] focus:outline-none"
+            className="min-w-0 flex-1 rounded-[10px] border border-[#262626] bg-black/90 px-3.5 py-2 font-mono text-[12.5px] text-[#ededed] placeholder:text-[#737373] focus:border-[#ededed] focus:outline-none"
           />
           <button
             type="submit"
