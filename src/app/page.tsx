@@ -4,6 +4,7 @@ import { ExperienceFolder } from "@/components/sections/ExperienceFolder";
 import { JournalSection } from "@/components/sections/JournalSection";
 import { WorkSection } from "@/components/sections/WorkSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
+import { CollapsibleBio } from "@/components/ui/CollapsibleBio";
 import { HeroNameBadge } from "@/components/ui/HeroNameBadge";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
 import { MotionReveal } from "@/components/ui/MotionReveal";
@@ -44,9 +45,7 @@ export default async function HomePage() {
             initialUnlocked={avatarUnlocked}
           />
 
-          <p className="mb-6 max-w-[640px] text-[14px] leading-relaxed text-[#a1a1a1] sm:text-[14.5px]">
-            {PROFILE.bio}
-          </p>
+          <CollapsibleBio text={PROFILE.bio} />
         </MotionReveal>
 
         <MotionReveal delay={0.08}>
