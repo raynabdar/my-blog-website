@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllBlogs } from "@/lib/content";
+import { getAllBlogs, getProjects } from "@/lib/content";
 import { SITE_URL } from "@/data/portfolio";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/certifications",
   ];
 
-  const posts = await getAllBlogs();
+  const [posts, projects] = await Promise.all([getAllBlogs(), getProjects()]);
   const now = new Date();
 
   return [
@@ -33,6 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.updatedAt),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...projects.map((project) => ({
+      url: `${SITE_URL}/projects#${project.id}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }

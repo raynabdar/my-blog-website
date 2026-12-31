@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
 import { getAudioTracks } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Records",
-  description: "Audio records and music tracks published directly from public/audio/.",
-  alternates: { canonical: "/records" },
-};
+  description: "Audio records and music tracks by Rayn Abdar.",
+  path: "/records",
+});
 
 export default async function RecordsPage() {
   const tracks = await getAudioTracks();
@@ -18,7 +19,7 @@ export default async function RecordsPage() {
     <>
       <PageHeader
         title="Records."
-        description="Audio tracks loaded straight from public/audio/. Push new files to GitHub to publish them live."
+        description="Selected audio tracks and recordings."
       />
       <MusicPlayer tracks={tracks} standalone />
     </>

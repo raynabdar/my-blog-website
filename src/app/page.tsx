@@ -8,10 +8,18 @@ import { HeroNameBadge } from "@/components/ui/HeroNameBadge";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { PROFILE } from "@/data/portfolio";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 import { getAllBlogs, getAudioTracks, getExperiences, getProjects } from "@/lib/content";
 import { getGithubContributions } from "@/lib/github";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = pageMetadata({
+  title: PROFILE.name,
+  description: PROFILE.bio,
+  path: "/",
+});
 
 export default async function HomePage() {
   const [cookieStore, contributions, blogPosts, projects, experiences, tracks] = await Promise.all([
@@ -36,15 +44,9 @@ export default async function HomePage() {
             initialUnlocked={avatarUnlocked}
           />
 
-          <ul className="mb-6 flex flex-col gap-1.5 text-[14px] text-[#a1a1a1] sm:text-[14.5px]">
-            <li>
-              software developer building{" "}
-              <strong className="font-medium text-[#ededed]">ai-powered web apps &amp; saas</strong>
-            </li>
-            <li>turning messy workflows into fast, minimal products people actually pay for</li>
-            <li>focused on full-stack TypeScript, LLM pipelines, and clean interface craft</li>
-            <li>available for select product builds, freelance &amp; engineering roles</li>
-          </ul>
+          <p className="mb-6 max-w-[640px] text-[14px] leading-relaxed text-[#a1a1a1] sm:text-[14.5px]">
+            Founder &amp; engineer building AI products and focused software.
+          </p>
         </MotionReveal>
 
         <MotionReveal delay={0.08}>

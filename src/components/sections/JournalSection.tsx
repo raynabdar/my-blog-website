@@ -28,10 +28,7 @@ export function JournalSection({ initialPosts }: JournalSectionProps) {
       <div className="surface-card overflow-hidden rounded-[14px] border border-[#262626]">
         {initialPosts.length === 0 ? (
           <div className="px-5 py-7 text-center">
-            <p className="text-[14px] font-medium text-[#ededed]">No blog posts published yet.</p>
-            <p className="mt-1.5 font-mono text-[12px] text-[#737373]">
-              Push a Markdown file to content/blogs/ following blogdirection.md to publish live.
-            </p>
+            <p className="text-[14px] font-medium text-[#ededed]">First posts coming soon.</p>
           </div>
         ) : (
           <div className="divide-y divide-[#262626]/80">

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Newsletter",
-  description: "Subscribe to quiet engineering dispatches on AI web apps, SaaS architecture, and product craft.",
-  alternates: { canonical: "/newsletter" },
-};
+  description: "Subscribe to quiet engineering dispatches from Rayn Abdar.",
+  path: "/newsletter",
+});
 
 export default function NewsletterPage() {
   return (

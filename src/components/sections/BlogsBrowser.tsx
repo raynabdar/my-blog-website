@@ -79,7 +79,6 @@ export function BlogsBrowser({ initialPosts }: BlogsBrowserProps) {
           })}
         </div>
       )}
-
     </div>
   );
 }

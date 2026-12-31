@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description:
-    "Contact Rayn Abdar about AI web apps, SaaS product builds, and engineering collaborations.",
-  alternates: { canonical: "/contact" },
-};
+  description: "Contact Rayn Abdar about AI product builds and engineering collaborations.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
