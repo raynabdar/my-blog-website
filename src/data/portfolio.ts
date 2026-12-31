@@ -1,15 +1,14 @@
 import type { Certification, Startup } from "@/types/portfolio";
-import type { BookshelfBook } from "@/components/ui/Bookshelf";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://raynabdar.dev";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://raynabdar.me";
 
 export const PROFILE = {
   handle: "raynabdar",
   name: "Rayn Abdar",
   role: "Software Developer & AI Product Engineer",
   location: "Remote · Worldwide",
-  email: "hello@raynabdar.dev",
+  email: "hey@raynabdar.me",
   socials: {
     github: "https://github.com/raynabdar",
     x: "https://x.com/raynabdar",
@@ -51,54 +50,3 @@ export const CERTIFICATIONS: Certification[] = [
   { title: "TypeScript Professional", issuer: "Microsoft Learn", year: "2024", credential: "TS-PRO-2024" },
 ];
 
-export const BOOKS: BookshelfBook[] = [
-  {
-    id: "ddia",
-    title: "Designing Data-Intensive Applications",
-    author: "Martin Kleppmann",
-    color: "#1f2428",
-    thickness: 46,
-  },
-  {
-    id: "pragmatic",
-    title: "The Pragmatic Programmer",
-    author: "Hunt & Thomas",
-    color: "#2b211f",
-    thickness: 38,
-  },
-  {
-    id: "zero-to-one",
-    title: "Zero to One",
-    author: "Peter Thiel",
-    color: "#171c22",
-    thickness: 30,
-  },
-  {
-    id: "elements-of-style",
-    title: "The Elements of Style",
-    author: "Strunk & White",
-    color: "#2a2824",
-    thickness: 26,
-  },
-  {
-    id: "godel-escher-bach",
-    title: "Gödel, Escher, Bach",
-    author: "Douglas Hofstadter",
-    color: "#1c2220",
-    thickness: 50,
-  },
-  {
-    id: "refactoring-ui",
-    title: "Refactoring UI",
-    author: "Wathan & Schoger",
-    color: "#242429",
-    thickness: 32,
-  },
-  {
-    id: "deep-work",
-    title: "Deep Work",
-    author: "Cal Newport",
-    color: "#221d26",
-    thickness: 34,
-  },
-];

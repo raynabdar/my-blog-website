@@ -58,7 +58,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                 key={proj.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className="group grid w-full cursor-pointer grid-cols-[64px_1fr] items-center gap-4 px-3.5 py-3.5 text-left transition-colors hover:bg-[#1a1a1d]/75 sm:grid-cols-[76px_1fr_auto]"
+                className="grid w-full cursor-pointer grid-cols-[64px_1fr] items-center gap-4 px-3.5 py-3.5 text-left sm:grid-cols-[76px_1fr_auto]"
               >
                 <div className="h-[44px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-[#262626] bg-[#111111] sm:h-[50px] sm:w-[76px]">
                   <PatternCanvas pattern={proj.pattern} width={152} height={100} seedOffset={idx * 0.7} />
@@ -76,7 +76,7 @@ export function WorkSection({ projects }: WorkSectionProps) {
                   <p className="text-[13.5px] leading-snug text-[#a1a1a1]">{proj.shortDesc}</p>
                 </div>
 
-                <span className="hidden pr-1 font-mono text-xs text-[#737373] transition-colors group-hover:text-[#ededed] sm:inline">
+                <span className="hidden pr-1 font-mono text-xs text-[#737373] sm:inline">
                   -&gt;
                 </span>
               </button>

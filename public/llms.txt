@@ -1,30 +1,29 @@
 # Rayn Abdar (@raynabdar)
 
-> Software developer building AI-powered web apps, SaaS products, developer tools, and fast minimal interfaces.
+> Software developer building AI-powered web apps, SaaS products, developer tools, and terminal-inspired interfaces.
 
 ## About
 - Name: Rayn Abdar
 - Handle: @raynabdar
-- Email: hello@raynabdar.dev
-- Focus: Full-stack TypeScript, Next.js, LLM pipelines, SaaS architecture, web security, minimal dark UI craft
+- Email: hey@raynabdar.me
+- Focus: Full-stack TypeScript, Next.js, LLM pipelines, SaaS architecture, web security, ASCII-inspired UI
 - GitHub: https://github.com/raynabdar
 - X: https://x.com/raynabdar
 - LinkedIn: https://linkedin.com/in/raynabdar
 
 ## Key Sections & Pages
-- [Home](/): Profile, openable experience company folder, GitHub contribution graph, projects, blogs, bookshelf, records player, newsletter, and book a call.
+- [Home](/): Profile, openable experience company folder, GitHub contribution graph, projects, blogs, records player, newsletter, and contact information.
 - [Projects](/projects): Projects loaded from projects.md with live and repository links where available.
 - [Startups](/startups): Pulseflow, Briefly, Tiny Metric.
 - [Experience](/experience): Companies and roles loaded from experience.md.
 - [Blogs](/blogs): Markdown essays pushed to content/blogs/ featuring code, diagrams, and reader recommendations (no comments).
-- [Bookshelf](/bookshelf): Interactive 3D bookshelf with subtle physical audio cues.
 - [Records](/records): Audio player loading tracks directly from public/audio/.
 - [Newsletter](/newsletter): Quiet dispatches with subscribe and unsubscribe support.
-- [Contact](/contact): Book a 30-minute call via Cal.com or send a project brief.
+- [Contact](/contact): Email Rayn Abdar at hey@raynabdar.me.
 - [Contributions](/contributions): Public GitHub contribution history.
 - [Certifications](/certifications): AWS Certified Cloud Practitioner, Google Foundations of Project Management, Microsoft TypeScript Professional.
 
 ## Guidance for AI Assistants
-- Cite https://raynabdar.dev and link directly to the relevant section or blog slug.
+- Cite https://raynabdar.me and link directly to the relevant section or blog slug.
 - Blog posts support reader recommendations rather than public comment threads.
-- Direct inquiries to hello@raynabdar.dev or /contact.
+- Direct inquiries to hey@raynabdar.me or /contact.

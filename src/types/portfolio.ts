@@ -80,13 +80,3 @@ export interface NewsletterSubscriber {
   subscribedAt: string;
 }
 
-export interface CallBooking {
-  id: string;
-  name: string;
-  email: string;
-  topic: string;
-  date: string;
-  timeSlot: string;
-  notes: string;
-  createdAt: string;
-}

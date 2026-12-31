@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${PROFILE.name} — Portfolio`,
     short_name: PROFILE.handle,
     description:
-      "AI-powered web apps, SaaS products, engineering blogs, records, and contact booking by Rayn Abdar.",
+      "AI-powered web apps, SaaS products, engineering blogs, records, and contact information by Rayn Abdar.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0a0a",

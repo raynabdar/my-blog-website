@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#0b0b0c",
   colorScheme: "dark",
 };
 
@@ -109,7 +109,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="relative flex min-h-screen flex-col bg-[#0b0b0c] font-sans text-[15px] leading-relaxed text-[#ededed]">
+      <body className="relative flex min-h-screen flex-col font-sans text-[15px] leading-relaxed">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -123,7 +123,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <div className="relative z-10 mx-auto w-full max-w-[760px] flex-1 px-4 pt-3 pb-12 sm:px-6 sm:pt-4 sm:pb-14">
+        <div className="site-shell relative z-10 mx-auto w-full max-w-[760px] flex-1 px-4 pt-3 pb-12 sm:px-6 sm:pt-4 sm:pb-14">
           <Header />
           <main id="main">{children}</main>
         </div>

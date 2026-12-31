@@ -52,19 +52,16 @@ Write your post content here...
 
 ---
 
-## 3. How to Create & Manage Tags
+## 3. Topic Metadata
 
-There is **no separate tag config file needed**. Tags are created automatically when you add them to any blog's frontmatter:
+`category` and `tags` are optional frontmatter fields for editorial and search metadata:
 
 ```markdown
 tags: Science, Nanotech, Quantum, Photonics
 ```
 
-- Every unique tag you write across `content/blogs/*.md` automatically appears in the **`view more`** tag selector popup on `/blogs`.
-- The top filter row shows `all`, `science`, `tech`, `nanotech`, `hardware`, and `view more`.
-- Clicking **`view more`** (or clicking the white square search button with an empty search input) opens the popup with **every tag you've created**, plus post counts.
-- Tags are normalized to lowercase automatically, so `Tech` and `tech` merge into one tag.
-- Removing a tag from all blog files removes it from the popup automatically.
+- Topics are not displayed as tags or filters on `/blogs`.
+- The blog search matches post titles and excerpts.
 - Do **not** use the tag `journal` — blogs are strictly standalone essays and technical posts.
 
 ---
@@ -135,4 +132,4 @@ git commit -m "content: add new blog post and audio track"
 git push origin main
 ```
 
-Once deployed (e.g., Vercel or Node server), every push updates your live blogs, tags, images, and audio tracks automatically.
+Once deployed (e.g., Vercel or Node server), every push updates your live blogs, search metadata, images, and audio tracks automatically.
