@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${PROFILE.name} — Portfolio`,
     short_name: PROFILE.handle,
     description:
-      "Rayn Abdar (@raynabdar), Co-founder and CTO of Qorlif and Founder and CEO of Miux Studio. Contact: hey@raynabdar.me.",
+      `${PROFILE.name} (@${PROFILE.handle}), also known as ${PROFILE.aliases.join(", ")}. Co-founder and CTO of Qorlif and Founder and CEO of Miux Studio. Contact: ${PROFILE.email}.`,
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png" },
       { src: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },

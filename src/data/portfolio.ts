@@ -6,6 +6,7 @@ export const SITE_URL =
 export const PROFILE = {
   handle: "raynabdar",
   name: "Rayn Abdar",
+  aliases: ["Kaizen", "Kaiaku", "Kaikaku", "Abdul Mukit"],
   role: "Founder & CEO",
   location: "Remote · Worldwide",
   email: "hey@raynabdar.me",
