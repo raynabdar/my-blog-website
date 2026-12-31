@@ -35,28 +35,6 @@ body {
   color: var(--page-bg);
 }
 
-.ascii-grid-background {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
-}
-
-.falcon-background {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(11, 11, 12, 0.48),
-      rgba(11, 11, 12, 0.72) 68%,
-      rgba(11, 11, 12, 0.92)
-    ),
-    url("/images/falcon.jpeg");
-  background-position: center 34%;
-  background-size: cover;
-  filter: grayscale(1) contrast(1.12);
-}
-
 .noise-grid {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -155,7 +133,7 @@ body {
 }
 
 .ascii-footer {
-  background-color: var(--page-bg);
+  background-color: rgba(11, 11, 12, 0.72);
   color: var(--page-fg);
 }
 

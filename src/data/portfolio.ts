@@ -1,7 +1,7 @@
 import type { Certification, Startup } from "@/types/portfolio";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://raynabdar.me";
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://www.raynabdar.me";
 
 export const PROFILE = {
   handle: "raynabdar",

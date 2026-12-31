@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact Rayn Abdar about AI product builds and engineering collaborations.",
+  description: "Contact Rayn Abdar about AI product builds and engineering collaborations. Email: hey@raynabdar.me.",
   path: "/contact",
 });
 
